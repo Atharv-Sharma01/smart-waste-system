@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Bin Monitor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    integrity="sha512-dym/YkA0QhY8U5sB1ikgYyXSVK7gqKqvCq4UBxN4S6C+uCzjwM1l5X5OiKGuN+C1s/sE7zq0E2+u7VQ0C2r5w=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape--one" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape--two" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-left">
+      <div class="logo"><i class="fas fa-trash-alt"></i></div>
+      <div>
+        <h1 class="app-title">IoT Bin Monitor</h1>
+        <p class="app-subtitle">Campus Waste Management System</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <p class="last-updated" id="last-updated">
+        <i class="far fa-clock"></i>
+        Last updated: --
+      </p>
+      <button type="button" class="btn btn--secondary" id="manual-refresh">
+        <i class="fas fa-sync-alt"></i>
+        Manual Refresh
+      </button>
+      <button type="button" class="btn btn--primary" id="toggle-auto">
+        <i class="fas fa-pause-circle"></i>
+        Pause Auto
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="kpi-grid" aria-label="Dashboard overview metrics">
+      <article class="kpi-card">
+        <span class="kpi-icon"><i class="fas fa-wave-square"></i></span>
+        <div>
+          <p class="kpi-label">Average Fill</p>
+          <p class="kpi-value"><span id="avg-fill">0</span>%</p>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-icon"><i class="fas fa-trash"></i></span>
+        <div>
+          <p class="kpi-label">Active Bins</p>
+          <p class="kpi-value" id="active-bins">0</p>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-icon"><i class="far fa-bell"></i></span>
+        <div>
+          <p class="kpi-label">Critical Alerts</p>
+          <p class="kpi-value" id="alert-count">0</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" aria-label="Live monitor bins">
+      <div class="panel-header">
+        <h2>Live Monitor</h2>
+        <p class="panel-meta">Real-time bin fill and sensor updates</p>
+      </div>
+      <div class="bin-grid" id="bin-grid"></div>
+    </section>
+
+    <section class="analytics-grid" aria-label="Waste analytics and insights">
+      <article class="chart-card chart-card--line">
+        <div class="chart-header">
+          <h3><i class="fas fa-chart-line"></i> Campus Waste Trend</h3>
+          <p>Average fill trajectory over time</p>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="trend-chart" aria-label="Campus waste trend chart"></canvas>
+        </div>
+      </article>
+
+      <article class="insight-card">
+        <div class="chart-header">
+          <h3><i class="fas fa-wave-square"></i> Insights</h3>
+          <p>Operational recommendations</p>
+        </div>
+
+        <div class="insight-block">
+          <span class="insight-title">Next Pickup Recommendation</span>
+          <strong id="collection-hint">Wednesday at 9:00 AM</strong>
+        </div>
+
+        <div class="insight-block">
+          <span class="insight-title">Dominant Waste Type</span>
+          <strong id="dominant-type">Plastic</strong>
+        </div>
+
+        <div class="insight-block">
+          <span class="insight-title">Smart Recycling Tip</span>
+          <p id="recycling-tip">Collect paper before the evening rush to avoid overflow.</p>
+        </div>
+
+        <div class="chart-wrap chart-wrap--small">
+          <canvas id="distribution-chart" aria-label="Waste type distribution chart"></canvas>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
